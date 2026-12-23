@@ -8,6 +8,8 @@
   --byb-muted: #5e6a62;
   --byb-error: #a3261b;
 
+  /* Layout follows the section, not the window: an open cart drawer narrows the page. */
+  container-type: inline-size;
   display: block;
   background: var(--byb-paper);
   color: var(--byb-ink);
@@ -308,7 +310,7 @@
   text-align: center;
 }
 
-@media (max-width: 359px) {
+@container (max-width: 359px) {
   .byb__tile {
     gap: 0.25rem;
   }
@@ -318,14 +320,14 @@
   }
 }
 
-@media (min-width: 990px) {
+@container (min-width: 860px) {
   .byb__inner {
     grid-template-columns: minmax(0, 680fr) minmax(0, 568fr);
     grid-template-rows: auto 1fr;
-    column-gap: clamp(2rem, 4.45vw, 4rem);
+    column-gap: clamp(2rem, 4.45cqi, 4rem);
     row-gap: 1.5rem;
     max-width: 90rem;
-    padding: 3rem clamp(2rem, 4.45vw, 4rem);
+    padding: 3rem clamp(2rem, 4.45cqi, 4rem);
   }
 
   .byb__media {
@@ -336,7 +338,7 @@
     grid-column: 2;
     /* Figma centers the two columns, which puts this one 2.5px lower. */
     padding-block-start: 2.5px;
-    font-size: clamp(2.5rem, 3.75vw, 3.375rem);
+    font-size: clamp(2.5rem, 3.75cqi, 3.375rem);
     line-height: 3.75rem;
     text-align: start;
   }
