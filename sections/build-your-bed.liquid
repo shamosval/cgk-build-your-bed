@@ -129,7 +129,8 @@
 
       <div class="byb__controls">
         <fieldset class="byb__size">
-          <legend class="byb__label">Bed size</legend>
+          <legend class="byb__legend">Bed size</legend>
+          <span class="byb__label" aria-hidden="true">Bed size</span>
           {%- for size in sheets.options_by_name['Size'].values -%}
             <label class="byb__option byb__option--size">
               <input

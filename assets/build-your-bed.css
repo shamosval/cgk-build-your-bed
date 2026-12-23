@@ -17,6 +17,8 @@
   font-size: 1rem;
   font-weight: 600;
   letter-spacing: normal;
+  /* Without this, iOS flashes a grey shape over each tapped choice. */
+  -webkit-tap-highlight-color: transparent;
 }
 
 .byb [hidden] {
@@ -85,13 +87,12 @@
 }
 
 .byb__label {
-  /* A floated legend can be laid out by its fieldset's flex or grid. */
-  float: left;
   font-size: 1.125rem;
   line-height: 1.625rem;
 }
 
 .byb__size {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -110,6 +111,7 @@
 }
 
 .byb__row {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 0.5rem;
@@ -154,6 +156,7 @@
   width: 100%;
   height: 100%;
   margin: 0;
+  border-radius: 4px;
   opacity: 0;
   cursor: pointer;
 }
@@ -169,6 +172,12 @@
   background: #fff;
   font-size: 1rem;
   line-height: 1.375rem;
+}
+
+@media (hover: hover) {
+  .byb__option:hover .byb__tile {
+    border-color: var(--byb-muted);
+  }
 }
 
 .byb__option input:checked + .byb__tile {
@@ -296,6 +305,8 @@
   line-height: 1.375rem;
 }
 
+/* Safari always gives a visible legend its own line, so the legend is for screen readers only. */
+.byb__legend,
 .byb__status {
   position: absolute;
   width: 1px;

@@ -12,10 +12,11 @@
 {% enddoc %}
 
 <fieldset class="byb__row">
-  <legend class="byb__label">
-    <span class="byb__step" aria-hidden="true">{{ step }}</span>
+  <legend class="byb__legend">{{ label }}</legend>
+  <span class="byb__label" aria-hidden="true">
+    <span class="byb__step">{{ step }}</span>
     {{ label }}
-  </legend>
+  </span>
   <span class="byb__price" data-price="{{ choice }}">{{ price | money | strip_html }}</span>
 
   <div class="byb__options">
