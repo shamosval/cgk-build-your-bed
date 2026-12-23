@@ -1,0 +1,401 @@
+/* Values come from the Figma file: mobile frame 390, desktop frame 1440. */
+
+.byb {
+  --byb-ink: #26352e;
+  --byb-paper: #fbf9f5;
+  --byb-sage: #e9efe5;
+  --byb-border: #d8dcd5;
+  --byb-muted: #5e6a62;
+  --byb-error: #a3261b;
+
+  display: block;
+  background: var(--byb-paper);
+  color: var(--byb-ink);
+  font-family: var(--byb-body-font);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: normal;
+}
+
+.byb [hidden] {
+  display: none;
+}
+
+.byb :where(p, dl, dt, dd, fieldset, legend) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.byb__inner {
+  display: grid;
+  gap: 1rem;
+  max-width: 45rem;
+  margin-inline: auto;
+  padding: 1.25rem 1.25rem 2rem;
+}
+
+.byb .byb__heading {
+  margin: 0;
+  color: inherit;
+  font-family: var(--byb-heading-font);
+  font-size: 2.4375rem;
+  font-weight: 500;
+  line-height: 2.75rem;
+  letter-spacing: -0.016em;
+  text-align: center;
+}
+
+/* Preview */
+
+.byb__preview {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--byb-border);
+}
+
+.byb__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.byb__caption {
+  margin-block-start: 0.75rem;
+  color: var(--byb-muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.25rem;
+  text-align: center;
+  white-space: pre-wrap;
+}
+
+/* Controls */
+
+.byb__controls {
+  display: grid;
+  gap: 1rem;
+  margin-block-start: 0.25rem;
+}
+
+.byb__label {
+  /* A floated legend can be laid out by its fieldset's flex or grid. */
+  float: left;
+  font-size: 1.125rem;
+  line-height: 1.625rem;
+}
+
+.byb__size {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.byb__size .byb__label {
+  flex: 1;
+}
+
+.byb__rows,
+.byb__summary {
+  display: grid;
+  gap: 1rem;
+  border-block-start: 1px solid var(--byb-border);
+  padding-block-start: 1rem;
+}
+
+.byb__row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.byb__step {
+  display: inline-block;
+  width: 1.625rem;
+  margin-inline-end: 0.25rem;
+  color: var(--byb-muted);
+  font-size: 0.875rem;
+}
+
+.byb__price {
+  font-size: 1.0625rem;
+  line-height: 1.5625rem;
+}
+
+.byb__options {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.byb__option {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.byb__option--size {
+  width: 6.5625rem;
+}
+
+/* The real radio covers the tile, so it takes clicks, focus and touch. */
+.byb__option input[type='radio'] {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.byb__tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  border: 1px solid var(--byb-border);
+  border-radius: 4px;
+  background: #fff;
+  font-size: 1rem;
+  line-height: 1.375rem;
+}
+
+.byb__option input:checked + .byb__tile {
+  border-color: var(--byb-ink);
+  background: var(--byb-sage);
+  box-shadow: inset 0 0 0 0.8px var(--byb-ink);
+}
+
+.byb__option--size .byb__tile {
+  min-height: 3rem;
+  font-size: 1.0625rem;
+}
+
+.byb__option--size input:checked + .byb__tile {
+  background: var(--byb-ink);
+  color: #fff;
+}
+
+.byb__option input:focus-visible + .byb__tile,
+.byb__button:focus-visible {
+  outline: 2px solid var(--byb-ink);
+  outline-offset: 3px;
+}
+
+.byb__swatch {
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  border: 0.6px solid var(--byb-border);
+  border-radius: 50%;
+}
+
+.byb__swatch--white {
+  border-width: 1px;
+  background: #fff;
+}
+
+.byb__swatch--cream {
+  background: #e6ddcd;
+}
+
+.byb__swatch--grey {
+  background: #8d959b;
+}
+
+.byb__swatch--oat {
+  background: #c9b294;
+}
+
+.byb__swatch--cocoa {
+  background: #784730;
+}
+
+/* Equal label widths keep the swatches in line from row to row. */
+.byb__color {
+  width: 3rem;
+}
+
+.byb__nudge {
+  margin-block-start: -0.5rem;
+  font-size: 1rem;
+  line-height: 1.4375rem;
+}
+
+/* Totals and cart */
+
+.byb__summary {
+  gap: 0.75rem;
+}
+
+.byb__line {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 1.125rem;
+  line-height: 1.625rem;
+}
+
+.byb__line + .byb__line {
+  margin-block-start: 0.25rem;
+}
+
+.byb__line--muted {
+  color: var(--byb-muted);
+  font-weight: 400;
+}
+
+.byb__line--total {
+  align-items: center;
+  font-size: 1.375rem;
+  line-height: 2.25rem;
+}
+
+.byb__line:not([hidden]) + .byb__line--total {
+  margin-block-start: 0.75rem;
+}
+
+.byb__line[hidden] + .byb__line--total {
+  margin-block-start: 0;
+}
+
+.byb__line--total dd {
+  font-size: 1.5625rem;
+}
+
+.byb__button {
+  min-height: 3.25rem;
+  border: 0;
+  border-radius: 4px;
+  background: var(--byb-ink);
+  color: #fff;
+  font: inherit;
+  font-size: 1.125rem;
+  line-height: 1.625rem;
+  cursor: pointer;
+}
+
+.byb__button[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.byb__message {
+  color: var(--byb-error);
+  line-height: 1.375rem;
+}
+
+.byb__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.byb__setup {
+  padding: 3rem 1.25rem;
+  text-align: center;
+}
+
+@media (max-width: 359px) {
+  .byb__tile {
+    gap: 0.25rem;
+  }
+
+  .byb__option--size {
+    width: 5.5rem;
+  }
+}
+
+@media (min-width: 990px) {
+  .byb__inner {
+    grid-template-columns: minmax(0, 680fr) minmax(0, 568fr);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(2rem, 4.45vw, 4rem);
+    row-gap: 1.5rem;
+    max-width: 90rem;
+    padding: 3rem clamp(2rem, 4.45vw, 4rem);
+  }
+
+  .byb__media {
+    grid-row: 1 / -1;
+  }
+
+  .byb .byb__heading {
+    grid-column: 2;
+    /* Figma centers the two columns, which puts this one 2.5px lower. */
+    padding-block-start: 2.5px;
+    font-size: clamp(2.5rem, 3.75vw, 3.375rem);
+    line-height: 3.75rem;
+    text-align: start;
+  }
+
+  .byb__media {
+    grid-column: 1;
+  }
+
+  .byb__caption {
+    font-size: 1.125rem;
+    line-height: 1.625rem;
+  }
+
+  .byb__controls {
+    grid-column: 2;
+    align-content: start;
+    gap: 1.5rem;
+    margin-block-start: 0;
+  }
+
+  .byb__label {
+    font-size: 1.25rem;
+    line-height: 1.8125rem;
+  }
+
+  .byb__option--size {
+    width: 8rem;
+  }
+
+  .byb__rows,
+  .byb__summary {
+    gap: 1.5rem;
+    padding-block-start: 1.5rem;
+  }
+
+  .byb__summary {
+    gap: 0.75rem;
+  }
+
+  .byb__nudge {
+    margin-block-start: -1rem;
+  }
+
+  .byb__step {
+    font-size: 0.9375rem;
+  }
+
+  .byb__price {
+    font-size: 1.125rem;
+    line-height: 1.625rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .byb__option input:checked + .byb__tile {
+    outline: 3px solid Highlight;
+  }
+
+  .byb__swatch {
+    forced-color-adjust: none;
+  }
+}
