@@ -8,7 +8,8 @@
         "cases_product": "cgk-pillowcase-pair",
         "throw_product": "cgk-throw",
         "savings": 10,
-        "nudge": "Add either throw to save $10 on your bundle."
+        "nudge": "Add either throw to save $10 on your bundle.",
+        "header_brand": "CGK LINENS"
       }
     }
   },

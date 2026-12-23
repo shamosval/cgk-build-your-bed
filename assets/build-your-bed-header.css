@@ -1,0 +1,67 @@
+/*
+ * Loaded only when the section has a header brand name, so other pages keep the theme's normal header.
+ * Restyles the theme's own header to match Figma: brand name in the center, cart button on the right.
+ * The cart button stays the theme's, so its count and drawer keep working.
+ */
+
+/* Announcement bar, and the footer section with the email signup */
+#header-group > :not(.header-section),
+footer > .shopify-section:has(.email-signup__form),
+#header-component :is(.header__drawer, .header-menu, .search-action, .dropdown-localization, .account-button) {
+  display: none !important;
+}
+
+#header-component .header__row--top {
+  background: #fff;
+}
+
+#header-component .header__columns {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 3rem;
+  padding-block: 0;
+}
+
+#header-component .header-logo {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  height: auto;
+  margin: auto;
+  padding: 0;
+  color: #26352e;
+  font-family: var(--byb-body-font);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+  letter-spacing: 0.2em;
+}
+
+#header-component .header-logo > * {
+  display: none;
+}
+
+#header-component .header-logo::after {
+  content: var(--byb-header-brand);
+}
+
+#header-component header-actions {
+  margin: 0;
+  color: #26352e;
+}
+
+@media (min-width: 750px) {
+  #header-component .header__columns {
+    min-height: 3.75rem;
+  }
+
+  #header-component .header-logo {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+}

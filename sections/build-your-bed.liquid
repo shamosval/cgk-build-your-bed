@@ -6,6 +6,9 @@
 {% endcomment %}
 
 {{ 'build-your-bed.css' | asset_url | stylesheet_tag }}
+{%- if section.settings.header_brand != blank -%}
+  {{ 'build-your-bed-header.css' | asset_url | stylesheet_tag: preload: true }}
+{%- endif -%}
 
 {%- liquid
   assign body_font = section.settings.body_font
@@ -22,7 +25,10 @@
 -%}
 
 {% style %}
-  {% comment %} Not in Shopify's font library, so it ships with the section. From Google Fonts, OFL licence. {% endcomment %}
+  {% comment %}
+    From Google Fonts, OFL licence. Shopify's font library has no Cormorant Garamond, and its Assistant
+    has no minus sign, so "−$10.00" borrowed a heavier one from another font.
+  {% endcomment %}
   @font-face {
     font-family: 'Cormorant Garamond';
     font-weight: 500;
@@ -30,11 +36,22 @@
     src: url('{{ 'cormorant-garamond-500.woff2' | asset_url }}') format('woff2');
   }
 
+  @font-face {
+    font-family: 'Assistant Minus';
+    font-weight: 600;
+    font-display: swap;
+    src: url('{{ 'assistant-minus.woff2' | asset_url }}') format('woff2');
+    unicode-range: U+2212;
+  }
+
   {{ body_font | font_face: font_display: 'swap' }}
   {{ body_font_semibold | font_face: font_display: 'swap' }}
 
-  #BuildYourBed-{{ section.id }} {
-    --byb-body-font: {{ body_font.family }}, {{ body_font.fallback_families }};
+  :root {
+    --byb-body-font: 'Assistant Minus', {{ body_font.family }}, {{ body_font.fallback_families }};
+    {% if section.settings.header_brand != blank %}
+      --byb-header-brand: {{ section.settings.header_brand | json }};
+    {% endif %}
   }
 {% endstyle %}
 
@@ -268,6 +285,16 @@
       "id": "nudge",
       "label": "Message when no throw is selected",
       "default": "Add either throw to save $10 on your bundle."
+    },
+    {
+      "type": "header",
+      "content": "Page header"
+    },
+    {
+      "type": "text",
+      "id": "header_brand",
+      "label": "Brand name",
+      "info": "Replaces the theme header on this page with the brand name and the cart, and hides the announcement bar and email signup. Leave empty to keep them."
     },
     {
       "type": "header",

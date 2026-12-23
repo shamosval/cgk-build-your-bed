@@ -12,7 +12,8 @@ One Shopify section. A shopper picks a bed size, sheets, pillowcases and an opti
 | `assets/build-your-bed.js` | Selection, prices, preview and add to cart |
 | `assets/build-your-bed.css` | Styles, mobile first |
 | `assets/sheet-*`, `cases-*`, `throw-*` | The eight preview layers, 616 × 616 |
-| `assets/cormorant-garamond-500.woff2` | Heading font (SIL Open Font License, see `licenses/`) |
+| `assets/build-your-bed-header.css` | Simplifies the theme header on this page: brand name and cart only |
+| `assets/*.woff2` | Cormorant Garamond, and the minus sign that Shopify's Assistant lacks. Google Fonts, SIL Open Font License, see `licenses/` |
 | `templates/page.build-your-bed.json` | Page template that holds the section |
 
 There is no build step and no dependency. It was built on Horizon 4.5.1.
@@ -46,6 +47,10 @@ Shopify applies the saving. The section only displays it.
 The "Savings amount" setting must equal the amount in this discount.
 
 **Known limit:** the discount counts items, not kinds of item. Two sheet sets and a throw also get $10 off, although there are no pillowcases. The builder never creates that cart, but a shopper can from the product pages. A Shopify discount function that counts complete bundles would close the gap.
+
+## Header
+
+The "Brand name" setting turns the theme's own header into the simple one in the design: the name in the center and the theme's cart button on the right. It also hides the announcement bar and the email signup. It is CSS only and applies only to the page with this section. Leave the setting empty to keep the theme's header. The selectors are written for Horizon.
 
 ## How it works
 
