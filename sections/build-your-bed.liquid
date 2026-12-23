@@ -1,0 +1,290 @@
+{% comment %}
+  Build your own bed: a sheet set, a pillowcase pair and an optional throw, added to the cart together.
+
+  Liquid renders the default bundle, so the page is right before JavaScript runs.
+  assets/build-your-bed.js takes over from there, using the JSON at the bottom of this section.
+{% endcomment %}
+
+{{ 'build-your-bed.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign heading_font = section.settings.heading_font
+  assign body_font = section.settings.body_font
+  assign body_font_semibold = body_font | font_modify: 'weight', '600'
+
+  assign sheets = section.settings.sheets_product
+  assign cases = section.settings.cases_product
+  assign throws = section.settings.throw_product
+
+  assign default_size = 'Queen'
+  assign default_sheets = 'White'
+  assign default_cases = 'Grey'
+  assign default_throw = 'Oat'
+-%}
+
+{% style %}
+  {{ heading_font | font_face: font_display: 'swap' }}
+  {{ body_font | font_face: font_display: 'swap' }}
+  {{ body_font_semibold | font_face: font_display: 'swap' }}
+
+  #BuildYourBed-{{ section.id }} {
+    --byb-heading-font: {{ heading_font.family }}, {{ heading_font.fallback_families }};
+    --byb-body-font: {{ body_font.family }}, {{ body_font.fallback_families }};
+  }
+{% endstyle %}
+
+{%- if sheets == blank or cases == blank or throws == blank -%}
+  {%- if request.design_mode -%}
+    <div class="byb" id="BuildYourBed-{{ section.id }}">
+      <p class="byb__setup">Choose a sheet set, a pillowcase pair and a throw in the section settings to show the bed builder.</p>
+    </div>
+  {%- endif -%}
+{%- else -%}
+  {%- liquid
+    assign savings = section.settings.savings | times: 100
+
+    for variant in sheets.variants
+      if variant.options contains default_size and variant.options contains default_sheets
+        assign sheets_price = variant.price
+      endif
+    endfor
+    for variant in cases.variants
+      if variant.options contains default_size and variant.options contains default_cases
+        assign cases_price = variant.price
+      endif
+    endfor
+    for variant in throws.variants
+      if variant.options contains default_throw
+        assign throw_price = variant.price
+      endif
+    endfor
+
+    assign subtotal = sheets_price | plus: cases_price | plus: throw_price
+    assign total = subtotal | minus: savings
+  -%}
+
+  <build-your-bed class="byb" id="BuildYourBed-{{ section.id }}">
+    <div class="byb__inner">
+      {% if section.index == 1 %}
+        <h1 class="byb__heading">{{ section.settings.heading | escape }}</h1>
+      {% else %}
+        <h2 class="byb__heading">{{ section.settings.heading | escape }}</h2>
+      {% endif %}
+
+      <div class="byb__media">
+        <div class="byb__preview" role="img" aria-labelledby="BuildYourBedCaption-{{ section.id }}">
+          <img
+            class="byb__layer"
+            data-layer="sheets"
+            src="{{ 'sheet-white.jpg' | asset_url }}"
+            alt=""
+            width="616"
+            height="616"
+            fetchpriority="high"
+          >
+          <img
+            class="byb__layer"
+            data-layer="cases"
+            src="{{ 'cases-grey.png' | asset_url }}"
+            alt=""
+            width="616"
+            height="616"
+          >
+          <img
+            class="byb__layer"
+            data-layer="throw"
+            src="{{ 'throw-oat.png' | asset_url }}"
+            alt=""
+            width="616"
+            height="616"
+          >
+        </div>
+        <p class="byb__caption" id="BuildYourBedCaption-{{ section.id }}" data-caption>
+          {{- default_size }}  ·  {{ default_sheets }} sheets  ·  {{ default_cases }} pillowcases  ·  {{ default_throw }} throw
+          {{- '' -}}
+        </p>
+      </div>
+
+      <div class="byb__controls">
+        <fieldset class="byb__size">
+          <legend class="byb__label">Bed size</legend>
+          {%- for size in sheets.options_by_name['Size'].values -%}
+            <label class="byb__option byb__option--size">
+              <input
+                type="radio"
+                name="size-{{ section.id }}"
+                data-choice="size"
+                value="{{ size | escape }}"
+                autocomplete="off"
+                {% if size == default_size %}
+                  checked
+                {% endif %}
+              >
+              <span class="byb__tile">{{ size }}</span>
+            </label>
+          {%- endfor -%}
+        </fieldset>
+
+        <div class="byb__rows">
+          {% render 'build-your-bed-row',
+            section_id: section.id,
+            choice: 'sheets',
+            step: '01',
+            label: 'Sheets',
+            product: sheets,
+            default_color: default_sheets,
+            price: sheets_price
+          %}
+          {% render 'build-your-bed-row',
+            section_id: section.id,
+            choice: 'cases',
+            step: '02',
+            label: 'Pillowcases (pair)',
+            product: cases,
+            default_color: default_cases,
+            price: cases_price
+          %}
+          {% render 'build-your-bed-row',
+            section_id: section.id,
+            choice: 'throw',
+            step: '03',
+            label: 'Throw (optional)',
+            product: throws,
+            default_color: default_throw,
+            price: throw_price,
+            optional: true
+          %}
+          <p class="byb__nudge" data-nudge hidden>{{ section.settings.nudge | escape }}</p>
+        </div>
+
+        <div class="byb__summary">
+          <dl class="byb__totals">
+            <div class="byb__line byb__line--muted" data-savings-row>
+              <dt>Subtotal</dt>
+              <dd data-subtotal>{{ subtotal | money | strip_html }}</dd>
+            </div>
+            <div class="byb__line" data-savings-row>
+              <dt>Bundle savings</dt>
+              <dd>−{{ savings | money | strip_html }}</dd>
+            </div>
+            <div class="byb__line byb__line--total">
+              <dt>Total</dt>
+              <dd data-total>{{ total | money | strip_html }}</dd>
+            </div>
+          </dl>
+
+          <button class="byb__button" type="button" data-add>Add to cart</button>
+          <p class="byb__message" data-message hidden></p>
+          <p class="byb__status" role="status" data-status></p>
+        </div>
+      </div>
+    </div>
+
+    <script type="application/json" data-bundle>
+      {
+        "variants": {
+          "sheets": {% render 'build-your-bed-variants', product: sheets %},
+          "cases": {% render 'build-your-bed-variants', product: cases %},
+          "throw": {% render 'build-your-bed-variants', product: throws %}
+        },
+        "images": {
+          "sheets": {
+            "White": {{ 'sheet-white.jpg' | asset_url | json }},
+            "Cream": {{ 'sheet-cream.jpg' | asset_url | json }},
+            "Grey": {{ 'sheet-grey.jpg' | asset_url | json }}
+          },
+          "cases": {
+            "White": {{ 'cases-white.png' | asset_url | json }},
+            "Cream": {{ 'cases-cream.png' | asset_url | json }},
+            "Grey": {{ 'cases-grey.png' | asset_url | json }}
+          },
+          "throw": {
+            "Oat": {{ 'throw-oat.png' | asset_url | json }},
+            "Cocoa": {{ 'throw-cocoa.png' | asset_url | json }}
+          }
+        },
+        "savings": {{ savings | json }},
+        "moneyFormat": {{ shop.money_format | strip_html | json }},
+        "cartAddUrl": {{ routes.cart_add_url | append: '.js' | json }},
+        "cartUrl": {{ routes.cart_url | json }}
+      }
+    </script>
+  </build-your-bed>
+
+  <script src="{{ 'build-your-bed.js' | asset_url }}" type="module"></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Build your own bed",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Build your own bed"
+    },
+    {
+      "type": "header",
+      "content": "Products"
+    },
+    {
+      "type": "product",
+      "id": "sheets_product",
+      "label": "Sheet set",
+      "info": "Needs Size (Queen, King) and Color (White, Cream, Grey) options."
+    },
+    {
+      "type": "product",
+      "id": "cases_product",
+      "label": "Pillowcase pair",
+      "info": "Needs Size (Queen, King) and Color (White, Cream, Grey) options."
+    },
+    {
+      "type": "product",
+      "id": "throw_product",
+      "label": "Throw",
+      "info": "Needs a Color (Oat, Cocoa) option."
+    },
+    {
+      "type": "header",
+      "content": "Bundle savings"
+    },
+    {
+      "type": "number",
+      "id": "savings",
+      "label": "Savings amount",
+      "default": 10,
+      "info": "Display only. It must equal the amount of the automatic discount in Shopify admin, which is what changes the cart total."
+    },
+    {
+      "type": "text",
+      "id": "nudge",
+      "label": "Message when no throw is selected",
+      "default": "Add either throw to save $10 on your bundle."
+    },
+    {
+      "type": "header",
+      "content": "Fonts"
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "Heading font",
+      "default": "cormorant_garamond_n5"
+    },
+    {
+      "type": "font_picker",
+      "id": "body_font",
+      "label": "Body font",
+      "default": "assistant_n4"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Build your own bed"
+    }
+  ]
+}
+{% endschema %}

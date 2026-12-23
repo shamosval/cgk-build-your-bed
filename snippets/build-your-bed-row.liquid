@@ -1,0 +1,53 @@
+{% doc %}
+  One product row of the bed builder: step number, name, current price and color choices.
+
+  @param {string} section_id - Keeps radio groups separate when the section is used twice on a page
+  @param {string} choice - The part of the selection this row controls: sheets, cases or throw
+  @param {string} step - Step number shown before the label
+  @param {string} label - Row label
+  @param {product} product - Product whose Color option is listed
+  @param {string} default_color - Color selected on load
+  @param {number} price - Price of the default variant, in cents
+  @param {boolean} [optional] - Adds a None choice
+{% enddoc %}
+
+<fieldset class="byb__row">
+  <legend class="byb__label">
+    <span class="byb__step" aria-hidden="true">{{ step }}</span>
+    {{ label }}
+  </legend>
+  <span class="byb__price" data-price="{{ choice }}">{{ price | money | strip_html }}</span>
+
+  <div class="byb__options">
+    {%- if optional -%}
+      <label class="byb__option">
+        <input
+          type="radio"
+          name="{{ choice }}-{{ section_id }}"
+          data-choice="{{ choice }}"
+          value=""
+          autocomplete="off"
+        >
+        <span class="byb__tile">None</span>
+      </label>
+    {%- endif -%}
+    {%- for color in product.options_by_name['Color'].values -%}
+      <label class="byb__option">
+        <input
+          type="radio"
+          name="{{ choice }}-{{ section_id }}"
+          data-choice="{{ choice }}"
+          value="{{ color | escape }}"
+          autocomplete="off"
+          {% if color == default_color %}
+            checked
+          {% endif %}
+        >
+        <span class="byb__tile">
+          <span class="byb__swatch byb__swatch--{{ color | handleize }}"></span>
+          <span class="byb__color">{{ color }}</span>
+        </span>
+      </label>
+    {%- endfor -%}
+  </div>
+</fieldset>

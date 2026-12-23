@@ -1,0 +1,31 @@
+{% doc %}
+  A product's variants as JSON for the bed builder. Options are found by name, not by position.
+
+  @param {product} product
+{% enddoc %}
+
+{%- liquid
+  assign size_option = product.options_by_name['Size']
+  assign color_option = product.options_by_name['Color']
+-%}
+[
+  {%- for variant in product.variants -%}
+    {%- liquid
+      assign size = null
+      if size_option
+        assign size_index = size_option.position | minus: 1
+        assign size = variant.options[size_index]
+      endif
+      assign color_index = color_option.position | minus: 1
+      assign color = variant.options[color_index]
+    -%}
+    {
+      "id": {{ variant.id }},
+      "size": {{ size | json }},
+      "color": {{ color | json }},
+      "price": {{ variant.price }},
+      "available": {{ variant.available }}
+    }
+    {%- unless forloop.last -%},{%- endunless -%}
+  {%- endfor -%}
+]

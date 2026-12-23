@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "build-your-bed",
+      "settings": {
+        "heading": "Build your own bed",
+        "sheets_product": "cgk-sheet-set",
+        "cases_product": "cgk-pillowcase-pair",
+        "throw_product": "cgk-throw",
+        "savings": 10,
+        "nudge": "Add either throw to save $10 on your bundle."
+      }
+    }
+  },
+  "order": ["main"]
+}
