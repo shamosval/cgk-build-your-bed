@@ -35,6 +35,12 @@ There is no build step and no dependency. It was built on Horizon 4.5.1.
 
 To run it locally: `shopify theme dev --store your-store.myshopify.com` from a theme that contains these files.
 
+## Editing without code
+
+In the theme editor, open the page and select the section. You can change the heading, the three products, the displayed savings amount, the message shown without a throw, the header brand name and the body font. Prices and product photos come from the products in Shopify admin.
+
+The bed preview photos are theme files, because the layers must line up exactly. To change one, replace the file in `assets` with a 616 × 616 image of the same name.
+
 ## Discount
 
 Shopify applies the saving. The section only displays it.
