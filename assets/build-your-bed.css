@@ -39,7 +39,7 @@
 .byb .byb__heading {
   margin: 0;
   color: inherit;
-  font-family: var(--byb-heading-font);
+  font-family: 'Cormorant Garamond', Garamond, Georgia, serif;
   font-size: 2.4375rem;
   font-weight: 500;
   line-height: 2.75rem;

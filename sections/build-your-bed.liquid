@@ -8,7 +8,6 @@
 {{ 'build-your-bed.css' | asset_url | stylesheet_tag }}
 
 {%- liquid
-  assign heading_font = section.settings.heading_font
   assign body_font = section.settings.body_font
   assign body_font_semibold = body_font | font_modify: 'weight', '600'
 
@@ -23,12 +22,18 @@
 -%}
 
 {% style %}
-  {{ heading_font | font_face: font_display: 'swap' }}
+  {% comment %} Not in Shopify's font library, so it ships with the section. From Google Fonts, OFL licence. {% endcomment %}
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    font-weight: 500;
+    font-display: swap;
+    src: url('{{ 'cormorant-garamond-500.woff2' | asset_url }}') format('woff2');
+  }
+
   {{ body_font | font_face: font_display: 'swap' }}
   {{ body_font_semibold | font_face: font_display: 'swap' }}
 
   #BuildYourBed-{{ section.id }} {
-    --byb-heading-font: {{ heading_font.family }}, {{ heading_font.fallback_families }};
     --byb-body-font: {{ body_font.family }}, {{ body_font.fallback_families }};
   }
 {% endstyle %}
@@ -267,12 +272,6 @@
     {
       "type": "header",
       "content": "Fonts"
-    },
-    {
-      "type": "font_picker",
-      "id": "heading_font",
-      "label": "Heading font",
-      "default": "cormorant_n5"
     },
     {
       "type": "font_picker",
